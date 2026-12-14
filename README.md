@@ -56,6 +56,21 @@ npm run build
 npm run preview
 ```
 
+### Running with Docker
+
+A multi-stage `Dockerfile` (Node 24 build → NGINX runtime) and `docker-compose.yml` are included to build and serve the static site locally on port `8000`:
+
+```powershell
+# Build the container image
+docker compose build
+
+# Start the container in the background (available at http://localhost:8000)
+docker compose up -d
+
+# Stop and remove the container
+docker compose down
+```
+
 ### Project Structure
 
 ```text
@@ -78,8 +93,12 @@ alanrobson.au/
 │   │   └── blog.ts          # Post sorting, taxonomy normalization, excerpts, date formatting, pagination
 │   ├── config.ts            # Site title, subtitle, URL, pagination & nav settings
 │   └── content.config.ts    # Astro Content Layer Zod schemas
+├── .dockerignore            # Excludes node_modules, dist, .astro, and .git from Docker context
 ├── astro.config.mjs         # Static output, Shiki & sitemap config
+├── docker-compose.yml       # Local NGINX container service on port 8000
+├── Dockerfile               # Multi-stage Node 24 build + NGINX static server
 ├── netlify.toml             # Netlify build command, publish dir (dist), and Node version
+├── nginx.conf               # Static site routing and custom 404 handling
 ├── package.json
 └── tsconfig.json
 ```
