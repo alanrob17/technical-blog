@@ -64,6 +64,9 @@ A multi-stage `Dockerfile` (Node 24 build → NGINX runtime) and `docker-compose
 # Build the container image
 docker compose build
 
+# When you add a new post
+docker compose up -d --build --force-recreate
+
 # Start the container in the background (available at http://localhost:8000)
 docker compose up -d
 

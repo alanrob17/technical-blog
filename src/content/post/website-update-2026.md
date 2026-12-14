@@ -17,4 +17,4 @@ I have kept the **Mainroad** theme but it is now built as a single .css styleshe
 
 The source code for this website is on GitHub at:
 
-[https://github.com/alanrob17/](https://github.com/alanrob17/technical-blog).
+[https://github.com/alanrob17/technical-blog](https://github.com/alanrob17/technical-blog).
