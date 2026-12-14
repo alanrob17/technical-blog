@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts, getTaxonomy } from '../../utils/blog';
+
+const posts = await getPublishedPosts();
+const categories = getTaxonomy(posts, 'categories');
+---
+
+<BaseLayout title="Categories" sidebar="left" currentPath="/categories/">
+  <main class="main list" role="main">
+    <header class="main__header">
+      <h1 class="main__title">Categories</h1>
+    </header>
+    <div class="content main__content clearfix">
+      <ul class="widget__list">
+        {
+          categories.map((cat) => (
+            <li class="widget__item">
+              <a class="widget__link" href={`/categories/${cat.slug}/`}>
+                {cat.name}
+              </a>
+              &nbsp;
+              <span class="widget__counter widget__counter--bubble">{cat.count}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </main>
+</BaseLayout>

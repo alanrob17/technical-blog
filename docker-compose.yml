@@ -1,8 +1,0 @@
-services:
-  hugo-nginx:
-    command: ["nginx", "-g", "daemon off;"]
-    build: 
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - 8000:80

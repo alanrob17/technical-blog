@@ -1,0 +1,47 @@
+---
+import { getExcerpt, type PostEntry } from '../utils/blog';
+import PostMeta from './PostMeta.astro';
+
+interface Props {
+  post: PostEntry;
+  categoryNames?: Map<string, string>;
+}
+
+const { post, categoryNames } = Astro.props;
+const excerpt = getExcerpt(post.body);
+const postUrl = `/post/${post.id}/`;
+---
+
+<article class="list__item post">
+  <header class="list__header">
+    <h2 class="list__title post__title">
+      <a href={postUrl} rel="bookmark">
+        {post.data.title}
+      </a>
+    </h2>
+    {
+      post.data.lead && (
+        <p class="list__lead post__lead">{post.data.lead}</p>
+      )
+    }
+    <div class="list__meta meta">
+      <PostMeta
+        date={post.data.date}
+        categories={post.data.categories}
+        categoryNames={categoryNames}
+      />
+    </div>
+  </header>
+  <div class="content list__excerpt post__content clearfix">
+    <p>{excerpt.text}</p>
+  </div>
+  {
+    excerpt.truncated && (
+      <div class="list__footer clearfix">
+        <a class="list__footer-readmore btn" href={postUrl}>
+          Read more…
+        </a>
+      </div>
+    )
+  }
+</article>

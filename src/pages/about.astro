@@ -1,0 +1,30 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const entry = await getEntry('pages', 'about');
+if (!entry) {
+  throw new Error('Missing src/content/pages/about.md');
+}
+
+const { Content } = await render(entry);
+const sidebar = entry.data.sidebar === true ? 'right' : entry.data.sidebar;
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  sidebar={sidebar}
+  currentPath="/about/"
+>
+  <main class="main" role="main">
+    <article class="post">
+      <header class="post__header">
+        <h1 class="post__title">{entry.data.title}</h1>
+      </header>
+      <div class="content post__content clearfix">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

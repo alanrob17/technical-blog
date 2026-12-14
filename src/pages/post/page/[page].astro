@@ -1,0 +1,42 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { SITE } from '../../../config';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostSummary from '../../../components/PostSummary.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { getCanonicalTermMap, getPageSlice, getPublishedPosts } from '../../../utils/blog';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  const totalPages = Math.max(1, Math.ceil(posts.length / SITE.postsPerPage));
+  const paths = [];
+  for (let page = 2; page <= totalPages; page++) {
+    paths.push({ params: { page: String(page) } });
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+const pageNum = Number(Astro.params.page);
+const posts = await getPublishedPosts();
+const categoryNames = getCanonicalTermMap(posts, 'categories');
+const slice = getPageSlice(posts, pageNum, SITE.postsPerPage, '/post/');
+---
+
+<BaseLayout title={`Posts - Page ${pageNum}`} sidebar="left" currentPath={`/post/page/${pageNum}/`}>
+  <main class="main list" role="main">
+    <header class="main__header">
+      <h1 class="main__title">Posts</h1>
+    </header>
+    {
+      slice.items.map((post) => (
+        <PostSummary post={post} categoryNames={categoryNames} />
+      ))
+    }
+  </main>
+  <Pagination
+    currentPage={slice.currentPage}
+    totalPages={slice.totalPages}
+    prevUrl={slice.prevUrl}
+    nextUrl={slice.nextUrl}
+  />
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import { SITE } from '../config';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__container flex">
+    <div class="footer__copyright">
+      &copy; {year} {SITE.title}.
+      <span class="footer__copyright-credits">
+        Static site built with <a href="https://astro.build/" rel="nofollow noopener" target="_blank">Astro</a> and
+        CSS-only <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a> theme.
+      </span>
+    </div>
+  </div>
+</footer>

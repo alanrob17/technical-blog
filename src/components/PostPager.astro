@@ -1,0 +1,33 @@
+---
+import type { PostEntry } from '../utils/blog';
+
+interface Props {
+  prevPost?: PostEntry;
+  nextPost?: PostEntry;
+}
+
+const { prevPost, nextPost } = Astro.props;
+---
+
+{
+  (prevPost || nextPost) && (
+    <nav class="pager flex" aria-label="Post navigation">
+      {prevPost && (
+        <div class="pager__item pager__item--prev">
+          <a class="pager__link" href={`/post/${prevPost.id}/`} rel="prev">
+            <span class="pager__subtitle">«&thinsp;Previous</span>
+            <p class="pager__title">{prevPost.data.title}</p>
+          </a>
+        </div>
+      )}
+      {nextPost && (
+        <div class="pager__item pager__item--next">
+          <a class="pager__link" href={`/post/${nextPost.id}/`} rel="next">
+            <span class="pager__subtitle">Next&thinsp;»</span>
+            <p class="pager__title">{nextPost.data.title}</p>
+          </a>
+        </div>
+      )}
+    </nav>
+  )
+}

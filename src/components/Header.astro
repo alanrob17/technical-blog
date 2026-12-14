@@ -1,0 +1,46 @@
+---
+import { SITE } from '../config';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') {
+    return currentPath === '/' || currentPath.startsWith('/page/');
+  }
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+
+<header class="header">
+  <div class="container header__container">
+    <div class="logo">
+      <a class="logo__link" href="/" title={SITE.title} rel="home">
+        <div class="logo__item logo__text">
+          <div class="logo__title">{SITE.title}</div>
+          <div class="logo__tagline">{SITE.subtitle}</div>
+        </div>
+      </a>
+    </div>
+    <nav class="menu" aria-label="Main menu">
+      <input type="checkbox" id="menu-toggle" class="menu__toggle" />
+      <label for="menu-toggle" class="menu__btn">
+        <span class="menu__btn-title">Menu</span>
+      </label>
+      <ul class="menu__list">
+        {
+          SITE.nav.map((item) => (
+            <li class:list={['menu__item', { 'menu__item--active': isActive(item.href) }]}>
+              <a class="menu__link" href={item.href}>
+                <span class="menu__text">{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

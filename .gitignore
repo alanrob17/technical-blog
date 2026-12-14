@@ -1,22 +1,10 @@
-# NPM
 node_modules/
-npm-debug.log
-
-# IDE
+dist/
+.astro/
+.env
+.env.*
 .vscode/*
-
-# OS
-._*
-Thumbs.db
 .DS_Store
-.Trashes
-.Spotlight-V100
-.AppleDouble
-.LSOverride
-Desktop.ini
-
-# Spelling
+Thumbs.db
 cspell.config.yaml
-
-# my options
 *.bak

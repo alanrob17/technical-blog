@@ -1,0 +1,67 @@
+---
+import { SITE } from '../config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Sidebar from '../components/Sidebar.astro';
+import '../styles/mainroad.css';
+
+interface Props {
+  title?: string;
+  description?: string | null;
+  sidebar?: false | 'left' | 'right';
+  currentPath?: string;
+}
+
+const {
+  title,
+  description,
+  sidebar = false,
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const pageTitle = title ? `${title} - ${SITE.title}` : SITE.title;
+const metaDescription = description || SITE.description;
+const canonicalUrl = new URL(currentPath, SITE.url).href;
+---
+
+<!DOCTYPE html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="//fonts.gstatic.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700"
+    />
+
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.title}
+      href="/index.xml"
+    />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body class="body">
+    <div class="container container--outer">
+      <Header currentPath={currentPath} />
+      <div class="wrapper flex">
+        <div class="primary">
+          <slot />
+        </div>
+        {sidebar && <Sidebar position={sidebar} />}
+      </div>
+      <Footer />
+    </div>
+  </body>
+</html>

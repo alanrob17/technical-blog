@@ -1,0 +1,30 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  prevUrl?: string;
+  nextUrl?: string;
+}
+
+const { currentPage, totalPages, prevUrl, nextUrl } = Astro.props;
+---
+
+{
+  totalPages > 1 && (
+    <div class="pagination">
+      {prevUrl && (
+        <a class="pagination__item pagination__item--prev btn" href={prevUrl} rel="prev" aria-label="Previous page">
+          «
+        </a>
+      )}
+      <span class="pagination__item pagination__item--current">
+        {currentPage}/{totalPages}
+      </span>
+      {nextUrl && (
+        <a class="pagination__item pagination__item--next btn" href={nextUrl} rel="next" aria-label="Next page">
+          »
+        </a>
+      )}
+    </div>
+  )
+}

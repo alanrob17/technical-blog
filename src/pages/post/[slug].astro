@@ -1,0 +1,72 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostMeta from '../../components/PostMeta.astro';
+import PostTags from '../../components/PostTags.astro';
+import PostPager from '../../components/PostPager.astro';
+import { getCanonicalTermMap, getPublishedPosts, type PostEntry } from '../../utils/blog';
+
+interface Props {
+  post: PostEntry;
+  prevPost?: PostEntry;
+  nextPost?: PostEntry;
+  categoryNames: Map<string, string>;
+  tagNames: Map<string, string>;
+}
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  const categoryNames = getCanonicalTermMap(posts, 'categories');
+  const tagNames = getCanonicalTermMap(posts, 'tags');
+
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      // Posts are sorted newest-first: index + 1 is older (Previous), index - 1 is newer (Next)
+      prevPost: index < posts.length - 1 ? posts[index + 1] : undefined,
+      nextPost: index > 0 ? posts[index - 1] : undefined,
+      categoryNames,
+      tagNames,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post, prevPost, nextPost, categoryNames, tagNames } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  sidebar={false}
+  currentPath={`/post/${post.id}/`}
+>
+  <main class="main" role="main">
+    <article class="post">
+      <header class="post__header">
+        <h1 class="post__title">{post.data.title}</h1>
+        {post.data.lead && <p class="post__lead">{post.data.lead}</p>}
+        <div class="post__meta meta">
+          <PostMeta
+            date={post.data.date}
+            categories={post.data.categories}
+            categoryNames={categoryNames}
+          />
+        </div>
+      </header>
+      <div class="content post__content clearfix">
+        <Content />
+      </div>
+      {
+        post.data.tags.length > 0 && (
+          <footer class="post__footer">
+            <PostTags tags={post.data.tags} tagNames={tagNames} />
+          </footer>
+        )
+      }
+    </article>
+  </main>
+  <PostPager prevPost={prevPost} nextPost={nextPost} />
+</BaseLayout>
